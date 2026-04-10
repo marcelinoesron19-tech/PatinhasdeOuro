@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pet Fiel - Especialistas em banho, tosa, hotel e cuidados veterinários para o seu melhor amigo.">
+    <title>Pet Fiel - Banho, Tosa e Hotel Pet</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2ecc71;
+            --secondary: #3498db;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --white: #ffffff;
+            --text: #555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark);
+        }
+
+        /* --- HERO SECTION --- */
+        #home {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1350&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .btn-cta {
+            background: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn-cta:hover {
+            background: #27ae60;
+            transform: scale(1.05);
+        }
+
+        /* --- SECTIONS COMMON --- */
+        section {
+            padding: 80px 5% 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--dark);
+        }
+
+        /* --- SOBRE --- */
+        .sobre-container {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .sobre-container p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        /* --- SERVIÇOS CARDS --- */
+        .grid-servicos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: var(--white);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* --- PRODUTOS --- */
+        .grid-produtos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .produto-item {
+            border: 1px solid #eee;
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            padding-bottom: 15px;
+        }
+
+        .produto-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .produto-item h3 { margin: 10px 0; font-size: 1.1rem; }
+        .price { color: var(--primary); font-weight: bold; font-size: 1.2rem; }
+
+        /* --- GALERIA --- */
+        .grid-galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .galeria-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .galeria-img:hover { opacity: 0.8; }
+
+        /* --- CONTATO & MAPA --- */
+        .contato-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .info-contato {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .btn-whatsapp-grande {
+            background: #25d366;
+            color: white;
+            padding: 20px;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+
+        .mapa-container iframe {
+            width: 100%;
+            height: 350px;
+            border-radius: 15px;
+            border: none;
+        }
+
+        /* --- WHATSAPP FLUTUANTE --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            text-decoration: none;
+            font-size: 30px;
+        }
+
+        /* --- LIGHTBOX MODAL --- */
+        #lightbox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        #lightbox img {
+            max-width: 90%;
+            max-height: 80%;
+            border: 3px solid white;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 40px 5%;
+            margin-top: 40px;
+        }
+
+        .social-links { margin-bottom: 20px; }
+        .social-links a { color: white; margin: 0 10px; text-decoration: none; }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active { display: flex; }
+            .menu-toggle { display: flex; }
+            .contato-wrapper { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">🐾 Pet Fiel</div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#produtos">Produtos</a></li>
+                <li><a href="#galeria">Galeria</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home">
+        <div class="hero-content">
+            <h1>Cuidados Profissionais para Seu Pet</h1>
+            <p style="font-size: 1.2rem; margin-bottom: 25px;">Amor, carinho e técnica em um só lugar.</p>
+            <a href="https://wa.me/5511999999999?text=Olá, vi o site Pet Fiel e gostaria de mais informações!" class="btn-cta">Agendar Agora</a>
+        </div>
+    </section>
+
+    <section id="sobre">
+        <h2>Sobre a Pet Fiel</h2>
+        <div class="sobre-container">
+            <p>A Pet Fiel nasceu da paixão incondicional pelos animais. Com mais de 10 anos de experiência, nossa missão é proporcionar bem-estar e saúde para cães e gatos de todos os portes, utilizando as melhores práticas do mercado.</p>
+            <p>Nossa equipe é composta por profissionais treinados e amantes de pets, garantindo que seu melhor amigo se sinta em casa enquanto recebe cuidados especiais, seja em um banho relaxante ou em uma estadia em nosso hotel.</p>
+            <p>Trabalhamos com produtos de alta qualidade e equipamentos modernos para garantir a segurança e o conforto que o seu pet merece. Venha nos visitar e conheça nossa estrutura!</p>
+        </div>
+    </section>
+
+    <section id="servicos" style="background: #f9f9f9;">
+        <h2>Nossos Serviços</h2>
+        <div class="grid-servicos">
+            <div class="card">
+                <i>🧼</i>
+                <h3>Banho & Tosa</h3>
+                <p>Estética animal com produtos hipoalergênicos e profissionais qualificados.</p>
+            </div>
+            <div class="card">
+                <i>💉</i>
+                <h3>Vacinação</h3>
+                <p>Calendário vacinal completo para manter seu pet sempre protegido.</p>
+            </div>
+            <div class="card">
+                <i>🏨</i>
+                <h3>Hotel Pet</h3>
+                <p>Hospedagem confortável e segura com monitoramento e muita diversão.</p>
+            </div>
+            <div class="card">
+                <i>🧸</i>
+                <h3>Pet Shop</h3>
+                <p>Uma seleção premium de brinquedos, acessórios e mimos para o seu bicho.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="produtos">
+        <h2>Destaques da Loja</h2>
+        <div class="grid-produtos">
+            <div class="produto-item">
+                <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=400&q=80" alt="Ração">
+                <h3>Ração Premium 10kg</h3>
+                <p class="price">R$ 189,90</p>
+            </div>
+            <div class="produto-item">
+                <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=400&q=80" alt="Brinquedo">
+                <h3>Kit Mordedores</h3>
+                <p class="price">R$ 45,00</p>
+            </div>
+            <div class="produto-item">
+                <img src="https://images.unsplash.com/photo-1591946614720-90a587da4a36?auto=format&fit=crop&w=400&q=80" alt="Cama">
+                <h3>Cama Soft G</h3>
+                <p class="price">R$ 120,00</p>
+            </div>
+            <div class="produto-item">
+                <img src="https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?auto=format&fit=crop&w=400&q=80" alt="Coleira">
+                <h3>Coleira Estilizada</h3>
+                <p class="price">R$ 35,00</p>
+            </div>
+            <div class="produto-item">
+                <img src="https://images.unsplash.com/photo-1544568100-847a948585b9?auto=format&fit=crop&w=400&q=80" alt="Shampoo">
+                <h3>Shampoo Neutro</h3>
+                <p class="price">R$ 29,90</p>
+            </div>
+            <div class="produto-item">
+                <img src="https://images.unsplash.com/photo-1535268647677-300dbf3d78d1?auto=format&fit=crop&w=400&q=80" alt="Petisco">
+                <h3>Petiscos Naturais</h3>
+                <p class="price">R$ 15,00</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeria" style="background: #f9f9f9;">
+        <h2>Nossos Clientes</h2>
+        <div class="grid-galeria">
+            <img src="https://placehold.co/400x400/2ecc71/white?text=Pet+1" class="galeria-img" alt="Pet 1">
+            <img src="https://placehold.co/400x400/3498db/white?text=Pet+2" class="galeria-img" alt="Pet 2">
+            <img src="https://placehold.co/400x400/e67e22/white?text=Pet+3" class="galeria-img" alt="Pet 3">
+            <img src="https://placehold.co/400x400/9b59b6/white?text=Pet+4" class="galeria-img" alt="Pet 4">
+            <img src="https://placehold.co/400x400/f1c40f/white?text=Pet+5" class="galeria-img" alt="Pet 5">
+            <img src="https://placehold.co/400x400/e74c3c/white?text=Pet+6" class="galeria-img" alt="Pet 6">
+            <img src="https://placehold.co/400x400/1abc9c/white?text=Pet+7" class="galeria-img" alt="Pet 7">
+            <img src="https://placehold.co/400x400/34495e/white?text=Pet+8" class="galeria-img" alt="Pet 8">
+        </div>
+    </section>
+
+    <section id="contato">
+        <h2>Fale Conosco</h2>
+        <div class="contato-wrapper">
+            <div class="info-contato">
+                <a href="https://wa.me/5511999999999?text=Olá, vi o site Pet Fiel e gostaria de tirar uma dúvida!" class="btn-whatsapp-grande">
+                    💬 Chamar no WhatsApp
+                </a>
+                <p><strong>Endereço:</strong> Rua dos Pets, 123 - Bairro Animal, São Paulo - SP</p>
+                <p><strong>Horário:</strong> Seg a Sex: 08h às 18h | Sáb: 08h às 13h</p>
+                <p><strong>Telefone:</strong> (11) 4002-8922</p>
+            </div>
+            <div class="mapa-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.1975!2d-46.658!3d-23.565!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDMzJzU0LjAiUyA0NsKwMzknMjguOCJX!5e0!3m2!1spt-BR!2sbr!4v1625000000000" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-links">
+            <a href="#">Instagram</a> | <a href="#">Facebook</a>
+        </div>
+        <p>&copy; 2024 Pet Fiel - Todos os direitos reservados.</p>
+    </footer>
+
+    <a href="https://wa.me/5511999999999?text=Olá! Gostaria de informações sobre os serviços da Pet Fiel." class="whatsapp-float" target="_blank">
+        📞
+    </a>
+
+    <div id="lightbox">
+        <img src="" alt="Ampliada">
+    </div>
+
+    <script>
+        // Menu Mobile
+        const menuToggle = document.getElementById('mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Fechar menu ao clicar em um link (mobile)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Lightbox Galeria
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = lightbox.querySelector('img');
+        const galeriaImgs = document.querySelectorAll('.galeria-img');
+
+        galeriaImgs.forEach(img => {
+            img.addEventListener('click', () => {
+                lightbox.style.display = 'flex';
+                lightboxImg.src = img.src;
+            });
+        });
+
+        lightbox.addEventListener('click', () => {
+            lightbox.style.display = 'none';
+        });
+
+        // Efeito de Scroll no Header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.padding = '5px 0';
+            } else {
+                header.style.padding = '10px 0';
+            }
+        });
+    </script>
+</body>
+</html>
